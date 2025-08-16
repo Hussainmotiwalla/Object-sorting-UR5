@@ -1,0 +1,766 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/conveyors/protos/ConveyorBelt.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/CorrugatedMetal.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/CorrodedMetal.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/devices/robotiq/protos/Robotiq3fGripper.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/PlasticCrate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/pallet/protos/WoodenPalletStack.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/pallet/protos/WoodenPallet.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/conveyors/protos/ConveyorPlatform.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/appearances/protos/FormedConcrete.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/fire_extinguisher/protos/FireExtinguisher.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/manhole/protos/SquareManhole.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/kuka/youbot/protos/Youbot.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/street_furniture/protos/Fence.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.19151729333606846 0.04433754802161326 -0.9804872809928017 2.6951634790754966
+  position 4.843442538590812 2.6003963073101093 2.644902461532628
+}
+PlasticCrate {
+  translation 1.26 -0.07000000000000002 -0.0003936210560230857
+  rotation -0.7318806768888978 -0.6786690311929102 0.06131085463704995 7.01277671789022e-18
+  name "red_crate"
+  size 0.6 0.5 0.3
+  color 0.8 0 0
+  mass 1
+}
+PlasticCrate {
+  translation 0.65 -0.07 -0.001963142285918096
+  rotation 6.208227837444701e-15 0.9441083515767671 0.3296352840382829 3.226310622947666e-18
+  name "blue_crate"
+  size 0.6 0.5 0.3
+  color 0 0 0.8
+  mass 5
+}
+PlasticCrate {
+  translation 1.87 -0.07 -0.001963142285918082
+  rotation 0.5498779104495054 0.8158381453009229 0.17900392250349118 1.1200702571153553e-17
+  name "green_crate"
+  size 0.6 0.5 0.3
+  color 0 0.4 0
+  mass 5
+}
+DEF defect_crate PlasticCrate {
+  translation 1.23 0.78 -0.00196314
+  rotation 0.5498779104495054 0.8158381453009229 0.17900392250349118 1.1200702571153553e-17
+  name "green_crate(1)"
+  size 0.6 0.5 0.3
+  color 0 0 0
+  mass 5
+}
+TexturedBackground {
+}
+Solid {
+  translation 1.29 -0.5 0.19137133333333337
+  rotation -0.011232993839412607 -0.015026536588044663 0.9998239960350881 8.898597450142441e-16
+  children [
+    DEF s Shape {
+      appearance CorrodedMetal {
+        textureTransform TextureTransform {
+          scale 4 4
+        }
+      }
+      geometry Cylinder {
+        height 0.4
+        radius 0.09
+      }
+    }
+  ]
+  name "pedestial"
+  boundingObject USE s
+  physics Physics {
+    mass 15
+  }
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation -2 0 0
+  floorSize 10 5
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+  wallHeight 0.3
+}
+UR5e {
+  translation 1.29 -0.5 0.39
+  rotation 0 0 1 1.5708
+  controller "object_sorter"
+  toolSlot [
+    DistanceSensor {
+      translation -4.76473e-07 0.1 -1.77963e-07
+      rotation 0.70710628118604 0.7071072811864377 -6.106762428399225e-07 3.14159
+    }
+    Robotiq3fGripper {
+    }
+    Camera {
+      translation -4.11476e-07 0.11 0.0100001
+      rotation 0.70710528118436 0.707108281185553 3.3905113482557537e-09 3.14159
+      fieldOfView 1
+      width 640
+      height 640
+      recognition Recognition {
+        frameThickness 3
+      }
+    }
+  ]
+}
+ConveyorBelt {
+  translation -2 0.32 0
+  size 7 0.2 0.38
+  appearance CorrugatedMetal {
+    colorOverride 0.368627 0.368627 0.368627
+    textureTransform TextureTransform {
+      scale 0 0
+    }
+  }
+  speed 0.05
+}
+Group {
+  children [
+    DEF floorobj Group {
+      children [
+        Fence {
+          translation 2.54 -0.95999 0
+          rotation 0 0 1 1.5708
+          height 0.5
+          poleGap 0.1
+          poleRadius 0.02
+          poleShape "diamond"
+          poleAppearance PBRAppearance {
+            baseColor 1 1 0
+            metalness 0
+          }
+          path [
+            0 0 0
+            0 2.4 0
+          ]
+          horizontalBarAppearance PBRAppearance {
+            baseColor 0.584314 0.584314 0.584314
+            metalness 0
+          }
+        }
+        Fence {
+          translation 0.160002 -0.959995 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          name "fence(1)"
+          height 0.5
+          poleGap 0.1
+          poleRadius 0.02
+          poleShape "diamond"
+          poleAppearance PBRAppearance {
+            baseColor 1 1 0
+            metalness 0
+          }
+          path [
+            0 0 0
+            0 1 0
+          ]
+          horizontalBarAppearance PBRAppearance {
+            baseColor 0 0 0
+            metalness 0
+          }
+        }
+        Fence {
+          translation 1.5 1.32 0
+          rotation 0 0 1 -1.5707953071795862
+          name "fence(3)"
+          height 0.5
+          poleGap 0.1
+          poleRadius 0.02
+          poleShape "diamond"
+          poleAppearance PBRAppearance {
+            baseColor 1 1 0
+            metalness 0
+          }
+          path [
+            0 0 0
+            0 1 0
+          ]
+          horizontalBarAppearance PBRAppearance {
+            baseColor 0 0 0
+            metalness 0
+          }
+        }
+        Fence {
+          translation 2.52 -0.959995 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          name "fence(2)"
+          height 0.5
+          poleGap 0.1
+          poleRadius 0.02
+          poleShape "diamond"
+          poleAppearance PBRAppearance {
+            baseColor 1 1 0
+            metalness 0
+          }
+          path [
+            0 0 0
+            0 2.3 0
+          ]
+          horizontalBarAppearance PBRAppearance {
+            baseColor 0.584314 0.584314 0.584314
+            metalness 0
+          }
+        }
+        Youbot {
+          translation -5.45 -0.63 0.1
+          rotation 0 0 1 3.14159
+          numberOfArms 2
+        }
+        SquareManhole {
+          translation -2.5 1.24 0
+          size 0.5 0.5 0.01
+        }
+        SquareManhole {
+          translation -2.5 -1.06 0
+          name "manhole(1)"
+          size 0.5 0.5 0.01
+        }
+        SquareManhole {
+          translation 2.54 -1.06 0
+          name "manhole(2)"
+          size 0.5 0.5 0.01
+        }
+        FireExtinguisher {
+          translation 2.9 1.84 0
+        }
+        FireExtinguisher {
+          translation 2.9 -1.69 0
+          name "fire extinguisher(1)"
+        }
+        FireExtinguisher {
+          translation -6.89 0.19 0
+          name "fire extinguisher(2)"
+        }
+        PlasticCrate {
+          translation 2.73 2.23 0.14
+          size 0.3 0.3 0.3
+          color 1 0 0
+        }
+        PlasticCrate {
+          translation 2.4 2.23 0.14
+          name "plastic crate(1)"
+          size 0.3 0.3 0.3
+          color 1 0 0
+        }
+        PlasticCrate {
+          translation 2.73 2.23 0.44
+          name "plastic crate(2)"
+          size 0.3 0.3 0.3
+          color 1 0 0
+        }
+        PlasticCrate {
+          translation 2.4 2.23 0.44
+          name "plastic crate(3)"
+          size 0.3 0.3 0.3
+          color 1 0 0
+        }
+        PlasticCrate {
+          translation 2.06 2.23 0.14
+          name "plastic crate(4)"
+          size 0.3 0.3 0.3
+          color 0 1 0
+        }
+        PlasticCrate {
+          translation 2.06 2.23 0.44
+          name "plastic crate(7)"
+          size 0.3 0.3 0.3
+          color 0 1 0
+        }
+        PlasticCrate {
+          translation 1.73 2.23 0.14
+          name "plastic crate(5)"
+          size 0.3 0.3 0.3
+          color 0 1 0
+        }
+        PlasticCrate {
+          translation 1.39 2.23 0.14
+          name "plastic crate(8)"
+          size 0.3 0.3 0.3
+          color 0 0 1
+        }
+        PlasticCrate {
+          translation 1.06 2.22 0.14
+          name "plastic crate(11)"
+          size 0.3 0.3 0.3
+          color 0 0 0
+        }
+        PlasticCrate {
+          translation 1.06 2.22 0.44
+          name "plastic crate(12)"
+          size 0.3 0.3 0.3
+          color 0 0 0
+        }
+        PlasticCrate {
+          translation 1.06 2.22 0.74
+          name "plastic crate(13)"
+          size 0.3 0.3 0.3
+          color 0 0 0
+        }
+        PlasticCrate {
+          translation 1.39 2.23 0.44
+          name "plastic crate(9)"
+          size 0.3 0.3 0.3
+          color 0 0 1
+        }
+        PlasticCrate {
+          translation 1.39 2.23 0.74
+          name "plastic crate(10)"
+          size 0.3 0.3 0.3
+          color 0 0 1
+        }
+        PlasticCrate {
+          translation 1.73 2.23 0.44
+          name "plastic crate(6)"
+          size 0.3 0.3 0.3
+          color 0 1 0
+        }
+        CardboardBox {
+          translation -4.64 -1.71 0.24
+          rotation 1 0 0 0
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -4.42 -1.71 0.24
+          rotation 1 0 0 0
+          name "cardboard box(1)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -4.19 -1.71 0.24
+          rotation 1 0 0 0
+          name "cardboard box(2)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -3.97 -1.71 0.24
+          rotation 1 0 0 0
+          name "cardboard box(3)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -3.75 -1.71 0.24
+          rotation 1 0 0 0
+          name "cardboard box(4)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation 1.35 -2.17 0.5
+          rotation 1 0 0 0
+          name "cardboard box(9)"
+          size 0.2 0.2 0.2
+          mass 1
+        }
+        CardboardBox {
+          translation 2.03929 -2.17 0.768077
+          rotation 0 -1 0 0.523596
+          name "cardboard box(12)"
+          size 0.2 0.2 0.2
+          mass 1
+        }
+        CardboardBox {
+          translation -0.36 -2.17 0.5
+          rotation 1 0 0 0
+          name "cardboard box(10)"
+          size 0.2 0.2 0.2
+          mass 1
+        }
+        CardboardBox {
+          translation -2.94 -2.17 0.5
+          rotation 1 0 0 0
+          name "cardboard box(11)"
+          size 0.2 0.2 0.2
+          mass 1
+        }
+        CardboardBox {
+          translation -4.42 -1.43 0.24
+          rotation 1 0 0 0
+          name "cardboard box(5)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -4.64 -1.43 0.24
+          rotation 1 0 0 0
+          name "cardboard box(7)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -4.64 -1.16 0.24
+          rotation 1 0 0 0
+          name "cardboard box(8)"
+          size 0.2 0.2 0.2
+        }
+        CardboardBox {
+          translation -4.42 -1.16 0.24
+          rotation 1 0 0 0
+          name "cardboard box(6)"
+          size 0.2 0.2 0.2
+        }
+        WoodenPallet {
+          translation -4.22 -1.43 0
+          name "wooden pallet(3)"
+        }
+        DEF sb01 Solid {
+          translation -4.85 -2.16 0.15
+          children [
+            DEF sb01 Shape {
+              appearance FormedConcrete {
+              }
+              geometry Box {
+                size 0.8 0.35 0.31
+              }
+            }
+          ]
+          name "solid(1)"
+          boundingObject USE sb01
+        }
+        DEF sb00 Solid {
+          translation 2.61 -2.15 0.32
+          children [
+            DEF block Shape {
+              appearance FormedConcrete {
+              }
+              geometry Cylinder {
+                height 0.65
+                radius 0.32
+              }
+            }
+          ]
+          boundingObject USE block
+        }
+        ConveyorBelt {
+          translation -5.46 -1.69 0
+          rotation 0 0 1 1.5708
+          name "conveyor belt(2)"
+          size 1.5 0.3 0.34
+          borderThickness 0.0003
+          borderHeight 0.0001
+          speed 0.02
+        }
+        ConveyorBelt {
+          translation 1.95718 -2.16 0.541484
+          rotation -2.6535699998605342e-06 0.9999999999474423 -9.903239999479508e-06 -0.6000053071795861
+          name "conveyor belt(3)"
+          size 0.55 0.29 0.03
+          borderThickness 0.0003
+          borderHeight 0.0001
+          speed -0.1
+        }
+        ConveyorBelt {
+          translation -1.25 -2.16 0
+          name "conveyor belt(1)"
+          size 6.4 0.3 0.4
+          borderThickness 0.0002
+          borderHeight 0.0001
+          speed -0.01
+        }
+        ConveyorPlatform {
+          translation 2.6098462226219326 -2.0997579533218715 0.7069197545484064
+          rotation -0.6831311343388213 0.7302835634977193 -0.0042154693722163405 0.005503882584248891
+          speed -0.01
+          acceleration 1
+        }
+        ConveyorPlatform {
+          translation -4.8811 -2.2102 0.368605
+          rotation -0.0022850611129093565 -0.0030295924595853297 0.9999928000066994 3.14063664079055
+          name "Conveyor platform(1)"
+          speed 0.01
+          acceleration 1
+        }
+        WoodenBox {
+          translation -6.59 -1.45 0.44
+        }
+        WoodenBox {
+          translation -6.6 -2.08 0.44
+          name "wooden box(1)"
+        }
+        WoodenBox {
+          translation -6.56 -0.51 0.24
+          name "wooden box(5)"
+          size 0.6 0.6 0.2
+        }
+        WoodenBox {
+          translation -6.59 -0.51 0.44
+          name "wooden box(6)"
+          size 0.6 0.6 0.2
+        }
+        WoodenBox {
+          translation -6.4 -0.99 0.29
+          name "wooden box(2)"
+          size 0.3 0.3 0.3
+        }
+        WoodenBox {
+          translation -6.71 -0.99 0.29
+          name "wooden box(3)"
+          size 0.3 0.3 0.3
+        }
+        WoodenBox {
+          translation -6.5 -0.99 0.59
+          name "wooden box(4)"
+          size 0.3 0.3 0.3
+        }
+        WoodenPallet {
+          translation 1.9 2.2 0
+          size 2 0.5 0.14
+        }
+        WoodenPallet {
+          translation -6.52 -1.77 0
+          rotation 0 0 1 -1.5707953071795862
+          name "wooden pallet(1)"
+        }
+        WoodenPallet {
+          translation -6.52 -0.56 -3.83592e-10
+          rotation 9.5898e-09 -9.58979e-09 1 -1.5707953071795862
+          name "wooden pallet(2)"
+        }
+        WoodenPalletStack {
+          translation -6.46 2.05 0
+          palletNumber 7
+          palletSize 0.9 0.6 0.1
+        }
+        WoodenPalletStack {
+          translation -5.65 2.03 0
+          rotation 0 0 1 -1.5707953071795862
+          name "wooden pallet stack(1)"
+          palletNumber 7
+          palletSize 0.9 0.6 0.1
+        }
+      ]
+    }
+    Solid {
+      translation -1.3780242940875187 0.32 0.4298699733246021
+      rotation 6.975778734821997e-13 -1 2.3109475729066516e-12 0.00012930434853403524
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "blue01"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+        density -1
+        mass 0.2
+      }
+      recognitionColors [
+        0 0 1
+      ]
+    }
+    Solid {
+      translation -2.2780244868793647 0.32 0.4294398633791363
+      rotation 8.24124746397355e-13 -1 2.038835921256034e-12 0.0001301285311779168
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "blue01(1)"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        0 0 1
+      ]
+    }
+    Solid {
+      translation -3.908024462909312 0.32 0.42922943049272955
+      rotation -2.714115852106079e-12 -1 1.4628823527414572e-12 0.0001301285312224732
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "blue01(2)"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        0 0 1
+      ]
+    }
+    Solid {
+      translation -3.428094467857869 0.32000000000000006 0.4292913894225316
+      rotation -4.000525218240551e-12 -1 2.5890522567052378e-12 0.00013012853120924112
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "red01"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        1 0 0
+      ]
+    }
+    Solid {
+      translation -4.528094448964773 0.3199999999999999 0.42914937949950904
+      rotation -2.001472967151339e-13 -1 2.7892470459600398e-12 0.00013012853123903613
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "red01(1)"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        1 0 0
+      ]
+    }
+    Solid {
+      translation -0.6480945073817788 0.32 0.4296502872289553
+      rotation -1.248535581937035e-12 -1 3.2396764168262904e-12 0.00013012853113358806
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "red01(2)"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        1 0 0
+      ]
+    }
+    Solid {
+      translation -2.808094477231609 0.32 0.42937143137929423
+      rotation 2.870694124056654e-13 -1 2.474206550404198e-12 0.00013012853119234453
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "green01"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        0 1 0
+      ]
+    }
+    Solid {
+      translation -5.16809443805845 0.31999999999999995 0.4290667555442858
+      rotation -1.875269031061959e-12 -1 2.281740155090806e-12 0.00013012853125681607
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "green01(1)"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+      }
+      recognitionColors [
+        0 1 0
+      ]
+    }
+    Solid {
+      translation 0.051906 0.32 0.430063
+      rotation -9.146355727210905e-13 -1 1.9187897322069924e-12 0.00012930434852440693
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 1 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "green01(2)"
+      boundingObject Box {
+        size 0.1 0.1 0.1
+      }
+      physics Physics {
+        density -1
+        mass 0.2
+      }
+      recognitionColors [
+        0 1 0
+      ]
+    }
+  ]
+}
